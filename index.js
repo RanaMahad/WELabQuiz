@@ -164,14 +164,16 @@ function renderNewsStories(stories) {
   newsContent.append(storyList);
 }
 
-function renderNewsError() {
+function renderNewsError(error) {
   const newsContent = document.querySelector("#news-content");
   newsContent.setAttribute("aria-busy", "false");
   newsContent.replaceChildren();
 
   const message = document.createElement("p");
   message.className = "error-message";
-  message.textContent = "Headlines couldn’t be loaded. Check your connection and try again.";
+  const reason = error instanceof Error ? ` (${error.message})` : "";
+  message.textContent =
+    `Headlines couldn’t be loaded${reason}. Check your connection and try again.`;
 
   const retryButton = document.createElement("button");
   retryButton.type = "button";
@@ -190,7 +192,7 @@ async function loadNews() {
       "https://hacker-news.firebaseio.com/v0/topstories.json",
     );
     if (!idsResponse.ok) {
-      throw new Error("The news service returned an error.");
+      throw new Error(`The news service returned HTTP ${idsResponse.status}.`);
     }
 
     const storyIds = await idsResponse.json();
@@ -204,7 +206,7 @@ async function loadNews() {
           `https://hacker-news.firebaseio.com/v0/item/${encodeURIComponent(id)}.json`,
         );
         if (!response.ok) {
-          throw new Error("A headline could not be retrieved.");
+          throw new Error(`A headline request returned HTTP ${response.status}.`);
         }
         return response.json();
       }),
@@ -219,8 +221,9 @@ async function loadNews() {
           story.title,
       ),
     );
-  } catch {
-    renderNewsError();
+  } catch (error) {
+    console.error("Failed to fetch technology headlines:", error);
+    renderNewsError(error);
   }
 }
 
@@ -242,7 +245,7 @@ async function loadDemoCustomer() {
   try {
     const response = await fetch("https://randomuser.me/api/");
     if (!response.ok) {
-      throw new Error("The customer service returned an error.");
+      throw new Error(`The customer service returned HTTP ${response.status}.`);
     }
 
     const data = await response.json();
@@ -271,15 +274,17 @@ async function loadDemoCustomer() {
     if (requestId === customerRequestId) {
       statusElement.textContent = welcomeMessage;
     }
-  } catch {
+  } catch (error) {
     if (requestId !== customerRequestId) {
       return;
     }
 
+    console.error("Failed to fetch the demo customer or prepare the welcome message:", error);
     statusElement.className = "customer-status error-message";
+    const reason = error instanceof Error ? ` (${error.message})` : "";
     statusElement.textContent = profileLoaded
-      ? "The welcome message couldn’t be prepared. Please try again."
-      : "The customer profile couldn’t be loaded. Please try again.";
+      ? `The welcome message couldn’t be prepared${reason}. Please try again.`
+      : `The customer profile couldn’t be loaded${reason}. Please try again.`;
   }
 }
 
