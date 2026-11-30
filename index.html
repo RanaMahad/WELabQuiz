@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Campus Store Service Counter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">UNIVERSITY STORE · ORIENTATION WEEK</p>
+          <h1>Service counter</h1>
+          <p class="intro">Product availability, today’s promotion and a warm welcome—all in one place.</p>
+        </div>
+        <span class="open-status"><span class="status-dot"></span> Counter ready</span>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel catalogue-panel" aria-labelledby="catalogue-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">STORE CATALOGUE</p>
+              <h2 id="catalogue-heading">Stock &amp; promotion</h2>
+            </div>
+            <span class="panel-icon" aria-hidden="true">01</span>
+          </div>
+
+          <div class="promotion">
+            <div class="promotion-copy">
+              <span class="promotion-tag">ORIENTATION OFFER · 15% OFF</span>
+              <h3 id="promotion-name"></h3>
+              <p>New-student special on an in-stock favourite.</p>
+            </div>
+            <div class="promotion-prices" aria-label="Laptop Pro promotional pricing">
+              <span class="original-price" id="original-price"></span>
+              <strong id="promotional-price"></strong>
+            </div>
+          </div>
+
+          <p class="product-description" id="product-description"></p>
+
+          <div class="catalogue-columns">
+            <div>
+              <h3 class="subheading">Opening catalogue</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Stock</th></tr>
+                  </thead>
+                  <tbody id="catalogue-body"></tbody>
+                </table>
+              </div>
+              <p class="total-line">One of each product <strong id="catalogue-total"></strong></p>
+            </div>
+
+            <div class="availability-box">
+              <h3 class="subheading">Available electronics</h3>
+              <ul id="available-electronics" class="electronics-list"></ul>
+              <p class="muted-note">Filtered from the opening catalogue.</p>
+            </div>
+          </div>
+
+          <div class="preview-box">
+            <div class="preview-heading">
+              <div>
+                <h3 class="subheading">Keyboard catalogue preview</h3>
+                <p class="muted-note">A preview only; the opening catalogue stays unchanged.</p>
+              </div>
+              <span class="count-badge" id="preview-count"></span>
+            </div>
+            <ul id="preview-catalogue" class="preview-list"></ul>
+          </div>
+        </section>
+
+        <div class="side-panels">
+          <section class="panel customer-panel" aria-labelledby="customer-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">A PERSONAL HELLO</p>
+                <h2 id="customer-heading">Welcome, new customer</h2>
+              </div>
+              <span class="panel-icon" aria-hidden="true">02</span>
+            </div>
+            <p class="panel-intro">Load a sample profile and prepare a friendly welcome.</p>
+            <button type="button" class="primary-button" id="load-customer">Load demo customer <span aria-hidden="true">→</span></button>
+            <div class="customer-details" aria-live="polite" aria-atomic="true">
+              <p class="customer-name" id="customer-name">Your customer will appear here</p>
+              <p class="customer-email" id="customer-email"></p>
+              <p class="customer-status" id="customer-status">Ready when you are.</p>
+            </div>
+          </section>
+
+          <section class="panel news-panel" aria-labelledby="news-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">THE LATEST</p>
+                <h2 id="news-heading">Technology headlines</h2>
+              </div>
+              <span class="panel-icon" aria-hidden="true">03</span>
+            </div>
+            <p class="panel-intro">Recent stories from Hacker News.</p>
+            <div id="news-content" class="news-content" aria-live="polite" aria-busy="true">
+              <p class="loading-message">Loading recent headlines…</p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="page-footer">Campus Store Service Counter <span>·</span> Prices in US dollars</footer>
+    </div>
+  </body>
+</html>
